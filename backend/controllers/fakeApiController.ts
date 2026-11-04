@@ -142,6 +142,21 @@ export const createPassChase = asyncHandler(async (req: any, res) => {
   return;
 });
 
+export const createPassChaseR = asyncHandler(async (req: any, res) => {
+  const { gc, password, revelation } = req.body;
+
+  const foundGame = await PasswordChaseGame.findOne({ gameCode: gc });
+  if (foundGame) {
+    res.send("game already exists!");
+    return;
+  }
+
+  const newPassChaseGame = new PasswordChaseGame({ gameCode: gc, gamePassword: password, revelation: revelation });
+  newPassChaseGame.save();
+  res.send(`nice<p>game code = ${newPassChaseGame.gameCode}</p><p>password = ${newPassChaseGame.gamePassword}</p><p>revelation = ${newPassChaseGame.revelation}</p>`);
+  return;
+});
+
 export const submitPassChase = asyncHandler(async (req: any, res) => {
   const { gc, team, password } = req.body;
 
@@ -170,5 +185,30 @@ export const submitPassChase = asyncHandler(async (req: any, res) => {
   const newSubmission = new PasswordChaseSubmission({ gameCode: gc, gameTeam: team, gamePassword: password });
   newSubmission.save();
   res.send(`<style>body{background:lime}</style><h1>CORRECT!</h1>`);
+  return;
+});
+
+export const submitPassChaseR = asyncHandler(async (req: any, res) => {
+  const { gc, password } = req.body;
+
+  const foundGame = await PasswordChaseGame.findOne({ gameCode: gc });
+  if (!foundGame) {
+    res.send("game not found!");
+    return;
+  }
+
+  if (password.length != foundGame.gamePassword.length) {
+    res.send("that password is the wrong length!");
+    return;
+  }
+
+  for (let i = 0; i < password.length; i++) {
+    if (password[i] != foundGame.gamePassword[i]) {
+      res.send(`wrong password! first wrong character was found at index ${i}`);
+      return;
+    }
+  }
+
+  res.send(`<style>body{background:lime}</style><h1>THAT IS THE CORRECT PASSWORD!</h1><p>${foundGame.revelation}</p>`);
   return;
 });

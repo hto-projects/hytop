@@ -11,6 +11,10 @@ const PasswordChaseGameSchema = new mongoose.Schema(
       type: String,
       required: true
     },
+    revelation: {
+      type: String,
+      required: false
+    }
   }
 );
 

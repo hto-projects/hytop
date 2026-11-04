@@ -1,0 +1,35 @@
+<html>
+  <style>
+    body {
+      background: black;
+      color: pink;
+      text-align: center;
+      font-family: consolas;   
+    }
+  </style>
+      <script defer>
+      document.addEventListener("DOMContentLoaded", () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const myGc = urlParams.get('gc');
+        if (myGc) {
+          const gcInput = document.querySelector("#gci");
+          gcInput.value = myGc;
+        }
+      });
+    </script>
+  <body>
+    <h1>SECRETS</h1>
+    <p>Enter a password to reveal information.</p>
+    <form action="/api/fake-api/passchase/submit-r" method="POST">
+      <div>
+        <p>Game Code: <input type="text" name="gc" id="gci"></p>
+      </div>
+      <div>
+        <p>Password: <input type="text" name="password"></p>
+      </div>
+      <div>
+        <input type="submit">
+      </div>
+    </form>
+  </body>
+</html>
