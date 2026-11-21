@@ -5,7 +5,7 @@ const HfHighScoreSchema = new mongoose.Schema(
     initials: {
       type: String,
       required: true,
-      unique: true
+      unique: false
     },
     score: {
       type: Number,
