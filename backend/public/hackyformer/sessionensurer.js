@@ -10,3 +10,15 @@ if (!sessionName) {
 }
 
 window.sessionName = sessionName;
+
+async function wakeLockCheck() {
+  try {
+    const wakeLock = await navigator.wakeLock.request("screen");
+    console.log(wakeLock);
+  } catch (err) {
+    // The wake lock request fails - usually system-related, such as low battery.
+    console.log(`wake lock failed`);
+  }
+}
+
+wakeLockCheck();
