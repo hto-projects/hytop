@@ -1,0 +1,22 @@
+<html>
+  <head>
+    <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+    <script src="script.js"></script>
+  </head>
+  <body>
+    <a-scene id="gallery">
+      <a-assets>
+        <img src="https://picsum.photos/500" id="rand" />
+      </a-assets>
+      <a-entity id="rig" position="0 2 0">
+          <a-text id="playing-text" value="^" position="-.08 1 -.75" rotation="-90 0 0"></a-text>
+        <a-box color="black" width=".5" height=".5" depth="4">
+        </a-box>
+        <a-camera wasd-controls="acceleration:0">
+          <a-light type="spot" color="white" intensity="20" position="0 0 2">
+        </a-camera>
+      </a-entity>
+    </a-scene>
+    <button onclick="togglePause()" style="position: fixed; z-index: 9; left: 0; bottom: 0; width:20%; height: 10%; font-size: 2em; border: none; background: rgba(255,255,255,.1)">⏯️</button>
+  </body>
+</html>
