@@ -76,7 +76,7 @@ const ProjectList = ({ projects, loading, error, edit = true }: ProjectListProps
                   color: "#bbb"
                 }}
               >
-                last updated: {proj.updatedAt}
+                updated: {new Date(proj.updatedAt).toLocaleString()}
               </Text>
             )}
           </Paper>
