@@ -496,7 +496,7 @@ const getProjectDescription = asyncHandler(async (req: any, res) => {
 });
 
 const getLatest = asyncHandler(async (req: any, res) => {
-  const projects = await Project.find({}).sort({ updatedAt: -1 }).limit(100);
+  const projects = await Project.find({}, ["projectName", "projectDescription", "updatedAt"]).sort({ updatedAt: -1 }).limit(50);
   res.json(projects);
 });
 

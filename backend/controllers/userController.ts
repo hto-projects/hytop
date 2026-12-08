@@ -360,7 +360,7 @@ const getUserView = asyncHandler(async (req, res) => {
   const userProjects: IProjectSimple[] = await Project.find(
     { projectOwnerId: user._id },
     ["projectName", "projectDescription", "projectId", "updatedAt"]
-  );
+  ).sort({ updatedAt: -1 });
   const userView: IUserView = {
     username: user.username,
     name: user.name,
