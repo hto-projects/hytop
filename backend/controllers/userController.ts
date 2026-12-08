@@ -178,7 +178,7 @@ const updateUserProfile = asyncHandler(async (req: any, res) => {
 const getUserProfileInfo = asyncHandler(async (req: any, res) => {
   try {
     const user: IUser & Document = req.user;
-    const projects = await Project.find({ projectOwnerId: user._id });
+    const projects = await Project.find({ projectOwnerId: user._id }, ["projectName", "projectDescription", "projectId", "updatedAt"]).sort({ updatedAt: -1 });
     const enrollmentsAsStudent: IEnrollment[] = await Enrollment.find({
       userId: user.userId,
       participantRole: UserTypeForCourse.Student

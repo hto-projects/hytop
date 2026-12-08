@@ -69,14 +69,14 @@ const ProjectList = ({ projects, loading, error, edit = true }: ProjectListProps
             >
               {proj.projectName}
             </Text>
-            {proj.projectDescription && (
+            {proj.updatedAt && (
               <Text
                 size="sm"
                 style={{
                   color: "#bbb"
                 }}
               >
-                {proj.projectDescription}
+                last updated: {proj.updatedAt}
               </Text>
             )}
           </Paper>
